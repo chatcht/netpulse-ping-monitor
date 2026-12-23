@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Netpulse</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%2311161d' width='32' height='32' rx='8'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e2ff6a'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body class="is-wait">
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"></span>
+          <div>
+            <p class="eyebrow">Local ICMP probe</p>
+            <h1>Netpulse</h1>
+          </div>
+        </div>
+        <form id="host-form" class="target">
+          <label for="host">Target</label>
+          <input id="host" name="host" autocomplete="off" spellcheck="false" value="1.1.1.1" />
+          <div class="presets" role="group" aria-label="Common targets">
+            <button type="button" data-host="1.1.1.1">1.1.1.1</button>
+            <button type="button" data-host="8.8.8.8">8.8.8.8</button>
+            <button type="button" data-host="9.9.9.9">9.9.9.9</button>
+          </div>
+        </form>
+        <div class="livebox">
+          <span class="dot" id="live-dot"></span>
+          <span id="live-label">Connecting</span>
+          <time id="clock"></time>
+        </div>
+      </header>
+
+      <p class="banner" id="banner" hidden></p>
+
+      <section class="hero" aria-label="Current link">
+        <div class="readout">
+          <p class="kicker">Ping</p>
+          <p class="figure"><span id="rtt">—</span><small>ms</small></p>
+          <p class="status-line"><span id="status-word">Waiting</span><span class="sep">·</span><span id="streak">—</span></p>
+        </div>
+        <div class="readout">
+          <p class="kicker">Packet loss <span id="loss-window">15 min</span></p>
+          <p class="figure loss"><span id="loss">—</span></p>
+          <p class="status-line" id="loss-detail">No probes yet</p>
+        </div>
+        <div class="readout gauge-readout">
+          <p class="kicker">Uptime <span id="uptime-window">15 min</span></p>
+          <div class="gauge">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="46"></circle>
+              <circle id="gauge-arc" class="arc" cx="60" cy="60" r="46"></circle>
+            </svg>
+            <p class="gauge-value"><span id="uptime">—</span></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="strip" aria-label="Recent probes">
+        <div class="strip-head">
+          <h2>Last 40 probes</h2>
+          <p id="saved-line">History saves locally</p>
+        </div>
+        <div class="leds" id="leds"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Latency (ms)</h2>
+            <p class="caption" id="chart-caption">ICMP · every 3 seconds</p>
+          </div>
+          <div class="ranges" id="ranges" role="group" aria-label="Time range"></div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="chart" width="800" height="320" aria-label="Ping time and packet loss"></canvas>
+          <div id="tip" class="tip" hidden></div>
+        </div>
+        <dl class="metrics" id="metrics">
+          <div><dt>Jitter</dt><dd id="jitter">—</dd></div>
+          <div><dt>Min</dt><dd id="min">—</dd></div>
+          <div><dt>Avg</dt><dd id="avg">—</dd></div>
+          <div><dt>Max</dt><dd id="max">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Hourly uptime, last 7 days</h2>
+            <p class="caption">Each cell is one local hour. Blank means the monitor was off, not that the link was down.</p>
+          </div>
+          <div class="legend">
+            <span><i class="swatch ok"></i>No loss</span>
+            <span><i class="swatch warn"></i>Some loss</span>
+            <span><i class="swatch bad"></i>Heavy loss</span>
+            <span><i class="swatch empty"></i>No probes</span>
+          </div>
+        </div>
+        <div id="hours" class="hours"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Daily uptime, last 30 days</h2>
+            <p class="caption">Bar height is probe uptime for that local day.</p>
+          </div>
+        </div>
+        <div id="days" class="days"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Outages, last 7 days</h2>
+            <p class="caption">Runs of missed replies, including single packets.</p>
+          </div>
+        </div>
+        <ul id="outages" class="outages"></ul>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
